@@ -1,0 +1,131 @@
+# ============================================================================
+# 瑞辉智测平台 - 生产环境 Docker Compose 配置
+# ============================================================================
+
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-zhice_platform}
+      POSTGRES_USER: ${DB_USER:-zhice_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-zhice_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-zhice_user} -d ${DB_NAME:-zhice_platform}"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Redis 缓存和消息队列
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Django 后端服务
+  backend:
+    build:
+      context: ../../..
+      dockerfile: dependencies/docker/backend/Dockerfile
+    volumes:
+      - static_volume:/app/static
+      - media_volume:/app/media
+    env_file:
+      - ../config/.env.prod
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Celery 异步任务处理
+  celery:
+    build:
+      context: ../../..
+      dockerfile: dependencies/docker/backend/Dockerfile
+    command: celery -A config worker -l info --concurrency=4
+    volumes:
+      - media_volume:/app/media
+    env_file:
+      - ../config/.env.prod
+    depends_on:
+      - db
+      - redis
+      - backend
+    restart: unless-stopped
+
+  # Celery Beat 定时任务
+  celery-beat:
+    build:
+      context: ../../..
+      dockerfile: dependencies/docker/backend/Dockerfile
+    command: celery -A config beat -l info
+    volumes:
+      - ./celery:/app/celery
+    env_file:
+      - ../config/.env.prod
+    depends_on:
+      - db
+      - redis
+      - backend
+    restart: unless-stopped
+
+  # React 前端服务
+  frontend:
+    build:
+      context: ../../..
+      dockerfile: dependencies/docker/frontend/Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Nginx 反向代理
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - static_volume:/var/www/static
+      - media_volume:/var/www/media
+      - ./ssl:/etc/nginx/ssl
+    depends_on:
+      - backend
+      - frontend
+    restart: unless-stopped
+    profiles:
+      - production
+
+volumes:
+  postgres_data:
+  redis_data:
+  static_volume:
+  media_volume:
+
+networks:
+  default:
+    name: zhice_network

@@ -1,0 +1,4 @@
+import type { TextAlignOptions } from "@tiptap/extension-text-align";
+import type { ExtensionOptions } from '../../types';
+declare const TextAlign: import('../../tiptap/vue-3').Extension<ExtensionOptions & TextAlignOptions, any>;
+export default TextAlign;

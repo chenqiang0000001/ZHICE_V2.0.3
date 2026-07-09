@@ -1,0 +1,4 @@
+import type { ImageOptions } from "@tiptap/extension-image";
+import type { ExtensionOptions } from '../../types';
+declare const Image: import('../../tiptap/vue-3').Node<ExtensionOptions & ImageOptions, any>;
+export default Image;

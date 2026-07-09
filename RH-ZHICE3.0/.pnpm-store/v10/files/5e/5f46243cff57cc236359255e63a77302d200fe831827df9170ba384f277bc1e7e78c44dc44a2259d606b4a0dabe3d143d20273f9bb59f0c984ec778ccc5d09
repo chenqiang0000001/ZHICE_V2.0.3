@@ -1,0 +1,26 @@
+import { defineComponent, provide, renderSlot } from "vue";
+import { APP_CONFIG_PROVIDE_KEY, DEFAULT_APP_CONFIG } from "./constants.js";
+import "../../style.scss_vue_type_style_index_0_src_b6c7c904_scoped_b6c7c904_lang-l0sNRNKZ.js";
+import { _ as _export_sfc } from "../../_plugin-vue_export-helper-1tPrXgE0.js";
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: {
+    mdPlugins: {},
+    md: {}
+  },
+  setup(__props) {
+    const props = __props;
+    provide(APP_CONFIG_PROVIDE_KEY, {
+      md: props.md ?? DEFAULT_APP_CONFIG.md,
+      mdPlugins: props.mdPlugins ?? DEFAULT_APP_CONFIG.mdPlugins
+    });
+    return (_ctx, _cache) => {
+      return renderSlot(_ctx.$slots, "default", {}, void 0, true);
+    };
+  }
+});
+const ConfigProvider = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-b6c7c904"]]);
+export {
+  ConfigProvider as default
+};
+//# sourceMappingURL=index.js.map

@@ -1,0 +1,3 @@
+import { BasicTarget } from '../utils/dom';
+import 'intersection-observer';
+export declare function useInViewport(target: BasicTarget): import("vue-demi").Ref<boolean>;

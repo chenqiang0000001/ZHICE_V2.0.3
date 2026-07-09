@@ -1,0 +1,4 @@
+import type { CodeOptions } from "@tiptap/extension-code";
+import type { ExtensionOptions } from '../../types';
+declare const Code: import('../../tiptap/vue-3').Mark<ExtensionOptions & CodeOptions, any>;
+export default Code;

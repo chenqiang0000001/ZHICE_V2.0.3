@@ -1,0 +1,58 @@
+# Django 核心框架
+django>=4.2.0,<5.0.0
+djangorestframework>=3.14.0
+
+# API 文档和认证
+drf-yasg>=1.21.0
+djangorestframework-simplejwt>=5.2.0
+
+# 异步任务处理
+celery>=5.3.0
+redis>=4.5.0
+
+# 数据库
+psycopg2-binary>=2.9.0  # PostgreSQL
+django-redis>=5.2.0     # Redis 缓存
+
+# 跨域处理
+django-cors-headers>=4.0.0
+
+# 环境变量管理
+python-decouple>=3.8
+
+# 文件上传和处理
+Pillow>=10.0.0
+django-storages>=1.13.0
+
+# 测试相关
+pytest>=7.4.0
+pytest-django>=4.5.0
+pytest-cov>=4.1.0
+factory-boy>=3.3.0
+
+# 自动化测试工具
+selenium>=4.15.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# API 客户端
+httpx>=0.25.0
+
+# 数据处理
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# 日志和监控
+django-extensions>=3.2.0
+django-debug-toolbar>=4.2.0
+
+# 安全
+cryptography>=41.0.0
+
+# 时间处理
+python-dateutil>=2.8.0
+
+# 开发工具
+black>=23.0.0
+flake8>=6.0.0
+isort>=5.12.0

@@ -1,0 +1,6 @@
+import { A, e } from "./mermaid-parser.core-DmfvqCK5.js";
+export {
+  A as ArchitectureModule,
+  e as createArchitectureServices
+};
+//# sourceMappingURL=architecture-O4VJ6CD3-Co7HlqHE.js.map

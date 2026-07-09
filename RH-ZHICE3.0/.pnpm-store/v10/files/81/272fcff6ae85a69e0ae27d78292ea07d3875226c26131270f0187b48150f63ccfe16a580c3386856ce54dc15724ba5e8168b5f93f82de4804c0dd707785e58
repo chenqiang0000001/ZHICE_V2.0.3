@@ -1,0 +1,4 @@
+import type { HighlightOptions } from "@tiptap/extension-highlight";
+import type { ExtensionOptions } from '../../types';
+declare const Highlight: import('../../tiptap/vue-3').Mark<ExtensionOptions & HighlightOptions, any>;
+export default Highlight;

@@ -1,0 +1,21 @@
+import './style11.css';const get = (value, path, defaultValue) => {
+  const segments = path.split(/[\.\[\]]/g);
+  let current = value;
+  for (const key of segments) {
+    if (current === null)
+      return defaultValue;
+    if (current === void 0)
+      return defaultValue;
+    const dequoted = key.replace(/['"]/g, "");
+    if (dequoted.trim() === "")
+      continue;
+    current = current[dequoted];
+  }
+  if (current === void 0)
+    return defaultValue;
+  return current;
+};
+export {
+  get as g
+};
+//# sourceMappingURL=style.scss_vue_type_style_index_0_src_07e71bed_scoped_07e71bed_lang-cq-zH-iH.js.map

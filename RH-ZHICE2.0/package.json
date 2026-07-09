@@ -1,0 +1,55 @@
+{
+  "name": "rh-zhice-platform",
+  "version": "2.0.0",
+  "description": "瑞辉智测平台 - 前后端分离一体化自动化测试平台",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && python manage.py runserver",
+    "dev:frontend": "cd frontend/project-bolt-sb1-mgmhzuwz/project && npm run dev",
+    "build": "npm run build:frontend",
+    "build:frontend": "cd frontend/project-bolt-sb1-mgmhzuwz/project && npm run build",
+    "test": "npm run test:backend && npm run test:frontend",
+    "test:backend": "cd backend && python -m pytest",
+    "test:frontend": "cd frontend/project-bolt-sb1-mgmhzuwz/project && npm run test",
+    "lint": "npm run lint:backend && npm run lint:frontend",
+    "lint:backend": "cd backend && flake8 . && black --check . && isort --check-only .",
+    "lint:frontend": "cd frontend/project-bolt-sb1-mgmhzuwz/project && npm run lint",
+    "format": "npm run format:backend && npm run format:frontend",
+    "format:backend": "cd backend && black . && isort .",
+    "format:frontend": "cd frontend/project-bolt-sb1-mgmhzuwz/project && npm run lint -- --fix",
+    "docker:build": "docker-compose -f dependencies/docker/compose/docker-compose.yml build",
+    "docker:up": "docker-compose -f dependencies/docker/compose/docker-compose.yml up -d",
+    "docker:down": "docker-compose -f dependencies/docker/compose/docker-compose.yml down",
+    "docker:logs": "docker-compose -f dependencies/docker/compose/docker-compose.yml logs -f",
+    "docker:dev": "docker-compose -f dependencies/docker/compose/docker-compose.dev.yml up -d",
+    "docker:dev-down": "docker-compose -f dependencies/docker/compose/docker-compose.dev.yml down",
+    "setup": "chmod +x dependencies/scripts/install.sh && ./dependencies/scripts/install.sh dev",
+    "setup:prod": "chmod +x dependencies/scripts/install.sh && ./dependencies/scripts/install.sh",
+    "update": "chmod +x dependencies/scripts/update.sh && ./dependencies/scripts/update.sh dev",
+    "clean": "chmod +x dependencies/scripts/clean.sh && ./dependencies/scripts/clean.sh",
+    "quick-start": "npm run docker:dev && npm run network-info",
+    "network-info": "node -e \"const os = require('os'); const nets = os.networkInterfaces(); Object.keys(nets).forEach(name => { nets[name].forEach(net => { if (net.family === 'IPv4' && !net.internal) console.log('本机 IP:', net.address); }); });\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-org/rh-zhice-platform.git"
+  },
+  "keywords": [
+    "automation",
+    "testing",
+    "django",
+    "react",
+    "typescript",
+    "platform"
+  ],
+  "author": "瑞辉团队",
+  "license": "MIT"
+}

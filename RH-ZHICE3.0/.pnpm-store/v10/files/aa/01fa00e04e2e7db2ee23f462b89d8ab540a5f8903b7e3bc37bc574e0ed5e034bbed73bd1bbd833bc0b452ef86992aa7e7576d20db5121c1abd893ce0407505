@@ -1,0 +1,27 @@
+import { type PropType } from "vue";
+import type { CommandMenuItem } from '../../types';
+declare function onKeyDown({ event }: {
+    event: KeyboardEvent;
+}): boolean;
+declare const _default: import("vue").DefineComponent<{
+    items: {
+        type: PropType<CommandMenuItem[]>;
+        required: true;
+    };
+    command: {
+        type: PropType<(item: CommandMenuItem) => void>;
+        required: true;
+    };
+}, {
+    onKeyDown: typeof onKeyDown;
+}, unknown, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{
+    items: {
+        type: PropType<CommandMenuItem[]>;
+        required: true;
+    };
+    command: {
+        type: PropType<(item: CommandMenuItem) => void>;
+        required: true;
+    };
+}>>, {}, {}>;
+export default _default;

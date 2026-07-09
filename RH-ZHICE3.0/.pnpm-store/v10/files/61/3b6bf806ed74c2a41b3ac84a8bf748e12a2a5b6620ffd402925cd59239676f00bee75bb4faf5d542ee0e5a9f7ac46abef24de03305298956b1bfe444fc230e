@@ -1,0 +1,28 @@
+import { ref } from "vue";
+function useSend({ onAbort, sendHandler, abortHandler } = {}) {
+  const loading = ref(false);
+  const handleSend = (...args) => {
+    if (loading.value)
+      return;
+    sendHandler == null ? void 0 : sendHandler(...args);
+    loading.value = true;
+  };
+  const handleAbort = () => {
+    loading.value = false;
+    abortHandler == null ? void 0 : abortHandler();
+    onAbort == null ? void 0 : onAbort();
+  };
+  const handleFinish = () => {
+    loading.value = false;
+  };
+  return {
+    loading,
+    abort: handleAbort,
+    send: handleSend,
+    finish: handleFinish
+  };
+}
+export {
+  useSend
+};
+//# sourceMappingURL=useSend.js.map

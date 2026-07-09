@@ -1,0 +1,13 @@
+import type { ExtensionOptions } from '../../types';
+import { Node } from '../../tiptap/vue-3';
+declare module "@/tiptap" {
+    interface Commands<ReturnType> {
+        video: {
+            setVideo: (options: {
+                src: string;
+            }) => ReturnType;
+        };
+    }
+}
+declare const Video: Node<ExtensionOptions, any>;
+export default Video;

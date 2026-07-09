@@ -1,0 +1,229 @@
+/*!
+ * @form-create/component-arco-upload v3.2.31
+ * (c) 2018-2025 xaboy
+ * Github https://github.com/xaboy/form-create with upload
+ * Released under the MIT License.
+ */
+import { defineComponent, createVNode, Fragment, resolveComponent, mergeProps } from 'vue';
+
+function ownKeys(object, enumerableOnly) {
+  var keys = Object.keys(object);
+
+  if (Object.getOwnPropertySymbols) {
+    var symbols = Object.getOwnPropertySymbols(object);
+
+    if (enumerableOnly) {
+      symbols = symbols.filter(function (sym) {
+        return Object.getOwnPropertyDescriptor(object, sym).enumerable;
+      });
+    }
+
+    keys.push.apply(keys, symbols);
+  }
+
+  return keys;
+}
+
+function _objectSpread2(target) {
+  for (var i = 1; i < arguments.length; i++) {
+    var source = arguments[i] != null ? arguments[i] : {};
+
+    if (i % 2) {
+      ownKeys(Object(source), true).forEach(function (key) {
+        _defineProperty(target, key, source[key]);
+      });
+    } else if (Object.getOwnPropertyDescriptors) {
+      Object.defineProperties(target, Object.getOwnPropertyDescriptors(source));
+    } else {
+      ownKeys(Object(source)).forEach(function (key) {
+        Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
+      });
+    }
+  }
+
+  return target;
+}
+
+function _typeof(obj) {
+  "@babel/helpers - typeof";
+
+  if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
+    _typeof = function (obj) {
+      return typeof obj;
+    };
+  } else {
+    _typeof = function (obj) {
+      return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+    };
+  }
+
+  return _typeof(obj);
+}
+
+function _defineProperty(obj, key, value) {
+  if (key in obj) {
+    Object.defineProperty(obj, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+  } else {
+    obj[key] = value;
+  }
+
+  return obj;
+}
+
+function toArray(value) {
+  return Array.isArray(value) ? value : [null, undefined, ''].indexOf(value) > -1 ? [] : [value];
+}
+
+var parseFile = function parseFile(file, uid) {
+  if (_typeof(file) === 'object') {
+    return file;
+  }
+
+  return {
+    url: file,
+    is_string: true,
+    name: getFileName(file),
+    status: 'done',
+    uid: uid + 1
+  };
+},
+    getFileName = function getFileName(file) {
+  return ('' + file).split('/').pop();
+},
+    parseUpload = function parseUpload(file) {
+  return _objectSpread2(_objectSpread2({}, file), {}, {
+    file: file,
+    value: file
+  });
+};
+
+var NAME = 'fcUpload';
+var Upload = defineComponent({
+  name: NAME,
+  inheritAttrs: false,
+  formCreateParser: {
+    toFormValue: function toFormValue(value) {
+      return toArray(value);
+    },
+    toValue: function toValue(formValue, ctx) {
+      return ctx.prop.props.limit === 1 ? formValue[0] || '' : formValue;
+    }
+  },
+  props: {
+    modelValue: {
+      type: [Array, String, Object],
+      "default": function _default() {
+        return [];
+      }
+    },
+    onSuccess: {
+      type: Function,
+      required: true
+    },
+    onPreview: Function,
+    customRequest: Function,
+    formCreateInject: Object,
+    modalTitle: String,
+    previewMask: undefined
+  },
+  emits: ['update:modelValue', 'success', 'fc.el'],
+  data: function data() {
+    return {
+      previewImage: '',
+      previewVisible: false,
+      uploadList: this.modelValue.map(parseFile).map(parseUpload)
+    };
+  },
+  watch: {
+    modelValue: function modelValue(n) {
+      this.uploadList = n.map(parseFile).map(parseUpload);
+    }
+  },
+  methods: {
+    handleChange: function handleChange(file) {
+      this.onSuccess.apply(this, arguments);
+      var list = this.uploadList;
+      if (file.url || file.value) list.push(file);
+      this.input(list);
+    },
+    input: function input(n) {
+      this.$emit('update:modelValue', n.map(function (v) {
+        return v.is_string ? v.url : v.value || v.url;
+      }));
+    },
+    inputRemove: function inputRemove(n) {
+      if (n.length < this.uploadList.length) {
+        this.input(n);
+      }
+    },
+    handlePreview: function handlePreview(file) {
+      if (this.onPreview) {
+        this.onPreview.apply(this, arguments);
+      } else {
+        this.previewImage = file.url;
+        this.previewVisible = true;
+      }
+    },
+    doCustomRequest: function doCustomRequest(option) {
+      if (this.customRequest) {
+        return this.customRequest(option);
+      } else {
+        var onProgress = option.onProgress;
+
+        if (!option.data) {
+          option.data = {};
+        }
+
+        option.method = 'post';
+        option.file = option.fileItem.file;
+
+        if (onProgress) {
+          option.onProgress = function (evt) {
+            onProgress(evt.percent, evt);
+          };
+        }
+
+        this.formCreateInject.api.fetch(option);
+      }
+    }
+  },
+  render: function render() {
+    var _this = this;
+
+    return createVNode(Fragment, null, [createVNode(resolveComponent("AUpload"), mergeProps({
+      "listType": 'picture-card'
+    }, this.$attrs, {
+      "onPreview": this.handlePreview,
+      "onSuccess": this.handleChange,
+      "customRequest": this.doCustomRequest,
+      "ref": "upload",
+      "fileList": this.uploadList,
+      "onUpdate:fileList": this.inputRemove
+    }), this.$slots), createVNode(resolveComponent("aModal"), {
+      "mask": this.previewMask,
+      "title": this.modalTitle,
+      "visible": this.previewVisible,
+      "onCancel": function onCancel() {
+        return _this.previewVisible = false;
+      },
+      "footer": null
+    }, {
+      "default": function _default() {
+        return [createVNode("img", {
+          "style": "width: 100%",
+          "src": _this.previewImage
+        }, null)];
+      }
+    })]);
+  },
+  mounted: function mounted() {
+    this.$emit('fc.el', this.$refs.upload);
+  }
+});
+
+export { Upload as default };

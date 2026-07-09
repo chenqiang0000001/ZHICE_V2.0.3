@@ -1,0 +1,22 @@
+# ============================================================================
+# 瑞辉智测平台 - 前端开发环境 Docker 镜像
+# ============================================================================
+
+FROM node:18-alpine
+
+WORKDIR /app
+
+# 复制依赖文件
+COPY dependencies/nodejs/package*.json ./
+
+# 安装依赖
+RUN npm ci
+
+# 复制源代码
+COPY frontend/project-bolt-sb1-mgmhzuwz/project/ ./
+
+# 暴露端口
+EXPOSE 3000
+
+# 启动开发服务器
+CMD ["npm", "run", "dev"]

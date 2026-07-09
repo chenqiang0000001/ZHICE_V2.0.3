@@ -1,0 +1,89 @@
+import type { Editor } from '../../tiptap/vue-3';
+import { type Component } from "vue";
+declare const _default: import("vue").DefineComponent<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        required: true;
+    };
+    title: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    visible: {
+        type: import("vue").PropType<({ editor }: {
+            editor: Editor;
+        }) => boolean>;
+        default: () => true;
+    };
+    isActive: {
+        type: import("vue").PropType<({ editor }: {
+            editor: Editor;
+        }) => boolean>;
+        required: true;
+        default: () => false;
+    };
+    icon: {
+        type: import("vue").PropType<Component>;
+        default: undefined;
+    };
+    iconStyle: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    action: {
+        type: import("vue").PropType<({ editor }: {
+            editor: Editor;
+        }) => void | Component>;
+        default: undefined;
+    };
+}, {}, unknown, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        required: true;
+    };
+    title: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    visible: {
+        type: import("vue").PropType<({ editor }: {
+            editor: Editor;
+        }) => boolean>;
+        default: () => true;
+    };
+    isActive: {
+        type: import("vue").PropType<({ editor }: {
+            editor: Editor;
+        }) => boolean>;
+        required: true;
+        default: () => false;
+    };
+    icon: {
+        type: import("vue").PropType<Component>;
+        default: undefined;
+    };
+    iconStyle: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    action: {
+        type: import("vue").PropType<({ editor }: {
+            editor: Editor;
+        }) => void | Component>;
+        default: undefined;
+    };
+}>>, {
+    title: string;
+    visible: ({ editor }: {
+        editor: Editor;
+    }) => boolean;
+    isActive: ({ editor }: {
+        editor: Editor;
+    }) => boolean;
+    icon: Component;
+    iconStyle: string;
+    action: ({ editor }: {
+        editor: Editor;
+    }) => void | Component;
+}, {}>;
+export default _default;

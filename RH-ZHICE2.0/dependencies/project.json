@@ -1,0 +1,78 @@
+{
+  "name": "rh-zhice-platform",
+  "version": "2.0.0",
+  "description": "瑞辉智测平台 - 前后端分离一体化自动化测试平台",
+  "type": "monorepo",
+  "structure": {
+    "backend": {
+      "type": "django",
+      "path": "backend/",
+      "dependencies": {
+        "production": "dependencies/python/requirements.txt",
+        "development": "dependencies/python/requirements-dev.txt",
+        "test": "dependencies/python/requirements-test.txt"
+      },
+      "docker": {
+        "production": "dependencies/docker/backend/Dockerfile",
+        "development": "dependencies/docker/backend/Dockerfile.dev"
+      }
+    },
+    "frontend": {
+      "type": "react",
+      "path": "frontend/project-bolt-sb1-mgmhzuwz/project/",
+      "dependencies": {
+        "unified": "dependencies/nodejs/package.json"
+      },
+      "docker": {
+        "production": "dependencies/docker/frontend/Dockerfile",
+        "development": "dependencies/docker/frontend/Dockerfile.dev"
+      }
+    }
+  },
+  "environments": {
+    "development": {
+      "config": "dependencies/config/.env.dev",
+      "compose": "dependencies/docker/compose/docker-compose.dev.yml"
+    },
+    "production": {
+      "config": "dependencies/config/.env.prod",
+      "compose": "dependencies/docker/compose/docker-compose.yml"
+    }
+  },
+  "scripts": {
+    "install": "dependencies/scripts/install.sh",
+    "update": "dependencies/scripts/update.sh",
+    "clean": "dependencies/scripts/clean.sh"
+  },
+  "tools": {
+    "python": {
+      "version": ">=3.9",
+      "formatter": "black",
+      "linter": "flake8",
+      "import_sorter": "isort",
+      "type_checker": "mypy"
+    },
+    "nodejs": {
+      "version": ">=18.0.0",
+      "package_manager": "npm",
+      "bundler": "vite",
+      "linter": "eslint",
+      "formatter": "prettier"
+    },
+    "docker": {
+      "compose_version": "3.8",
+      "base_images": {
+        "python": "python:3.11-slim",
+        "nodejs": "node:18-alpine",
+        "nginx": "nginx:alpine",
+        "postgres": "postgres:15-alpine",
+        "redis": "redis:7-alpine"
+      }
+    }
+  },
+  "quality": {
+    "pre_commit": ".pre-commit-config.yaml",
+    "coverage_threshold": 80,
+    "security_scan": true
+  }
+}

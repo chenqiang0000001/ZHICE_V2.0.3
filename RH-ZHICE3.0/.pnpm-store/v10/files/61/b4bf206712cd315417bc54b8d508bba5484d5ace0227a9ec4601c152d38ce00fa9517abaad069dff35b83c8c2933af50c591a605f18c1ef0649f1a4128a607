@@ -1,0 +1,4 @@
+import type { LinkOptions } from "@tiptap/extension-link";
+import type { ExtensionOptions } from '../../types';
+declare const Link: import("@tiptap/core").Mark<ExtensionOptions & LinkOptions, any>;
+export default Link;

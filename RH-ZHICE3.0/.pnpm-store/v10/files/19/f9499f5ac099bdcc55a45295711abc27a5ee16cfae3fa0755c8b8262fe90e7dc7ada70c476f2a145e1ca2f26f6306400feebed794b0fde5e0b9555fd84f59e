@@ -1,0 +1,4 @@
+import type { SubscriptExtensionOptions } from "@tiptap/extension-subscript";
+import type { ExtensionOptions } from '../../types';
+declare const Subscript: import('../../tiptap/vue-3').Mark<ExtensionOptions & SubscriptExtensionOptions, any>;
+export default Subscript;

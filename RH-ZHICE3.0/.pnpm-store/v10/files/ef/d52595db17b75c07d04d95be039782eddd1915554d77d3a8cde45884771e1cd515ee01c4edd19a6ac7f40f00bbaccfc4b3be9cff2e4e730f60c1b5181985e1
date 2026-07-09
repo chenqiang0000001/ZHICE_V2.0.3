@@ -1,0 +1,690 @@
+import { defineComponent, createElementBlock, openBlock, createVNode, withCtx, unref, createElementVNode, getCurrentInstance, computed, ref, reactive, watch, onMounted, onBeforeUnmount, normalizeStyle, Transition, createCommentVNode, renderSlot, normalizeClass, withModifiers, createBlock } from "vue";
+import { C as ChatArea } from "../../style.scss_vue_type_style_index_0_src_545318db_scoped_545318db_lang-It-ZK9hl.js";
+import { E as ElIcon } from "../../base-CQAeREZV.js";
+import { E as ElButton } from "../../el-button-yvwO2zYQ.js";
+import { Brush, Top } from "@element-plus/icons-vue";
+import { _ as _export_sfc } from "../../_plugin-vue_export-helper-1tPrXgE0.js";
+const _hoisted_1$4 = { class: "el-send-button" };
+const _sfc_main$4 = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: {
+    disabled: {
+      type: Boolean,
+      default: false
+    }
+  },
+  emits: ["clear"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit = __emit;
+    return (_ctx, _cache) => {
+      const _component_el_icon = ElIcon;
+      const _component_el_button = ElButton;
+      return openBlock(), createElementBlock("div", _hoisted_1$4, [
+        createVNode(_component_el_button, {
+          circle: "",
+          disabled: props.disabled,
+          onClick: _cache[0] || (_cache[0] = ($event) => emit("clear"))
+        }, {
+          default: withCtx(() => [
+            createVNode(_component_el_icon, null, {
+              default: withCtx(() => [
+                createVNode(unref(Brush))
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["disabled"])
+      ]);
+    };
+  }
+});
+const ClearButton = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["__scopeId", "data-v-a84afe1a"]]);
+const _sfc_main$3 = {};
+const _hoisted_1$3 = {
+  viewBox: "0 0 1000 1000",
+  xmlns: "http://www.w3.org/2000/svg",
+  "xmlns:xlink": "http://www.w3.org/1999/xlink"
+};
+function _sfc_render(_ctx, _cache) {
+  return openBlock(), createElementBlock("svg", _hoisted_1$3, _cache[0] || (_cache[0] = [
+    createElementVNode("title", null, "Loading", -1),
+    createElementVNode("rect", {
+      fill: "currentColor",
+      height: "250",
+      rx: "24",
+      ry: "24",
+      width: "250",
+      x: "375",
+      y: "375"
+    }, null, -1),
+    createElementVNode("circle", {
+      cx: "500",
+      cy: "500",
+      fill: "none",
+      r: "450",
+      stroke: "currentColor",
+      "stroke-width": "100",
+      opacity: "0.45"
+    }, null, -1),
+    createElementVNode("circle", {
+      cx: "500",
+      cy: "500",
+      fill: "none",
+      r: "450",
+      stroke: "currentColor",
+      "stroke-width": "100",
+      "stroke-dasharray": "600 9999999"
+    }, [
+      createElementVNode("animateTransform", {
+        attributeName: "transform",
+        dur: "1s",
+        from: "0 500 500",
+        repeatCount: "indefinite",
+        to: "360 500 500",
+        type: "rotate"
+      })
+    ], -1)
+  ]));
+}
+const loading = /* @__PURE__ */ _export_sfc(_sfc_main$3, [["render", _sfc_render]]);
+const _hoisted_1$2 = { class: "el-send-button" };
+const _sfc_main$2 = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  emits: ["cancel"],
+  setup(__props, { emit: __emit }) {
+    const emits = __emit;
+    return (_ctx, _cache) => {
+      const _component_el_button = ElButton;
+      return openBlock(), createElementBlock("div", _hoisted_1$2, [
+        createVNode(_component_el_button, {
+          circle: "",
+          onClick: _cache[0] || (_cache[0] = ($event) => emits("cancel"))
+        }, {
+          default: withCtx(() => [
+            createVNode(loading, { class: "loading-svg" })
+          ]),
+          _: 1
+        })
+      ]);
+    };
+  }
+});
+const LoadingButton = /* @__PURE__ */ _export_sfc(_sfc_main$2, [["__scopeId", "data-v-70409eb5"]]);
+const _hoisted_1$1 = { class: "el-send-button" };
+const _sfc_main$1 = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: {
+    disabled: {
+      type: Boolean,
+      default: false
+    }
+  },
+  emits: ["submit"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emits = __emit;
+    return (_ctx, _cache) => {
+      const _component_el_icon = ElIcon;
+      const _component_el_button = ElButton;
+      return openBlock(), createElementBlock("div", _hoisted_1$1, [
+        createVNode(_component_el_button, {
+          circle: "",
+          disabled: props.disabled,
+          onClick: _cache[0] || (_cache[0] = ($event) => emits("submit"))
+        }, {
+          default: withCtx(() => [
+            createVNode(_component_el_icon, null, {
+              default: withCtx(() => [
+                createVNode(unref(Top))
+              ]),
+              _: 1
+            })
+          ]),
+          _: 1
+        }, 8, ["disabled"])
+      ]);
+    };
+  }
+});
+const _hoisted_1 = {
+  key: 0,
+  class: "el-editor-sender-header"
+};
+const _hoisted_2 = { class: "el-editor-sender-header-container" };
+const _hoisted_3 = {
+  key: 0,
+  class: "el-editor-sender-prefix"
+};
+const _hoisted_4 = {
+  key: 1,
+  class: "el-editor-sender-action-list"
+};
+const _hoisted_5 = { class: "el-editor-sender-action-list-presets" };
+const _hoisted_6 = {
+  key: 2,
+  class: "el-editor-sender-updown-action-list"
+};
+const _hoisted_7 = {
+  key: 0,
+  class: "el-editor-sender-prefix"
+};
+const _hoisted_8 = { class: "el-editor-sender-action-list" };
+const _hoisted_9 = { class: "el-editor-sender-action-list-presets" };
+const _hoisted_10 = {
+  key: 0,
+  class: "el-editor-sender-footer"
+};
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: {
+    placeholder: { default: "请输入内容" },
+    device: { default: "pc" },
+    autoFocus: { type: Boolean, default: false },
+    variant: { default: "default" },
+    userList: { default: () => [] },
+    customTrigger: { default: () => [] },
+    selectList: { default: () => [] },
+    maxLength: { default: void 0 },
+    submitType: { default: "enter" },
+    customStyle: { default: () => ({}) },
+    loading: { type: Boolean, default: false },
+    disabled: { type: Boolean, default: false },
+    clearable: { type: Boolean, default: false },
+    headerAnimationTimer: { default: 300 },
+    asyncMatchFun: { type: Function, default: void 0 },
+    customDialog: { type: Boolean, default: false }
+  },
+  emits: ["submit", "change", "cancel", "showAtDialog", "showSelectDialog", "showTagDialog", "pasteFile"],
+  setup(__props, { expose: __expose, emit: __emit }) {
+    const props = __props;
+    const emits = __emit;
+    const instance = getCurrentInstance();
+    const hasOnPasteFileListener = computed(() => {
+      var _a;
+      return !!((_a = instance == null ? void 0 : instance.vnode.props) == null ? void 0 : _a.onPasteFile);
+    });
+    const chat = ref();
+    const opNode = ref();
+    const container = ref();
+    const chatState = reactive({
+      isEmpty: true,
+      textLength: 0,
+      // 该属性值只会在配置了maxLength情况下才拥有赋值
+      lastFocusNode: null,
+      lastOffset: 0,
+      wrapCallSelectDialog: false,
+      // 记录是否是外部调用了选择弹窗进行插值行为操作
+      beforeText: "",
+      afterText: ""
+    });
+    function createChat() {
+      chat.value = new ChatArea({
+        elm: container.value,
+        ...props,
+        userList: JSON.parse(JSON.stringify(props.userList)),
+        needDialog: !props.customDialog && props.device === "pc",
+        copyType: ["text"],
+        asyncMatch: Boolean(props.asyncMatchFun),
+        needDebounce: true,
+        needCallSpace: false,
+        sendKeyFun: props.submitType === "enter" ? (event) => !event.shiftKey && event.key === "Enter" : (event) => event.shiftKey && event.key === "Enter",
+        wrapKeyFun: props.submitType === "shiftEnter" ? (event) => !event.shiftKey && event.key === "Enter" : (event) => event.shiftKey && event.key === "Enter"
+      });
+      opNode.value = chat.value.createOperateNode();
+      chat.value.addEventListener("enterSend", onSubmit);
+      chat.value.addEventListener("operate", () => {
+        chatState.isEmpty = chat.value.isEmpty(true);
+        chatState.textLength = chat.value.textLength;
+        emits("change");
+      });
+      chat.value.richText.addEventListener(
+        "blur",
+        () => {
+          const sel = getSelection();
+          chatState.lastFocusNode = sel.focusNode;
+          chatState.lastOffset = sel.focusOffset;
+        },
+        true
+      );
+      chat.value.addEventListener("selectCheck", () => {
+        var _a;
+        if (chatState.wrapCallSelectDialog && chatState.beforeText) {
+          (_a = chat.value) == null ? void 0 : _a.insertText(chatState.beforeText);
+          chatState.beforeText = "";
+        }
+      });
+      chat.value.addEventListener("afterSelectCheck", () => {
+        var _a;
+        if (chatState.wrapCallSelectDialog && chatState.afterText) {
+          (_a = chat.value) == null ? void 0 : _a.insertText(chatState.afterText);
+          chatState.afterText = "";
+          chatState.wrapCallSelectDialog = false;
+        }
+      });
+      if (props.asyncMatchFun) {
+        chat.value.addEventListener("atMatch", props.asyncMatchFun);
+      }
+      chat.value.addEventListener("showAtDialog", () => {
+        emits("showAtDialog");
+      });
+      chat.value.addEventListener(
+        "showSelectDialog",
+        (key, elm) => {
+          emits("showSelectDialog", key, elm);
+        }
+      );
+      chat.value.addEventListener("showTagDialog", (prefix) => {
+        emits("showTagDialog", prefix);
+      });
+      if (props.disabled) {
+        chat.value.disabled();
+      }
+      window.addEventListener("keydown", keydownESC);
+    }
+    function getCurrentValue() {
+      const text = chat.value.getText();
+      const html = chat.value.getHtml();
+      const inputTags = chat.value.getInputTagList();
+      const userTags = props.userList.length > 0 ? chat.value.getCallUserTagList() : void 0;
+      const selectTags = props.selectList.length > 0 ? chat.value.getSelectTagList() : void 0;
+      const customTags = props.customTrigger.length > 0 ? chat.value.getCustomTagList() : void 0;
+      return {
+        text,
+        html,
+        inputTags,
+        userTags,
+        selectTags,
+        customTags
+      };
+    }
+    function onSubmit() {
+      if (chatState.isEmpty) {
+        return;
+      }
+      emits("submit", getCurrentValue());
+    }
+    function onCancel() {
+      emits("cancel");
+    }
+    function onClear(txt) {
+      chat.value.clear(txt);
+      focusToEnd();
+    }
+    function onContentMouseDown() {
+      requestAnimationFrame(() => {
+        var _a;
+        const focusElm = (_a = chatState.lastFocusNode) == null ? void 0 : _a.parentElement;
+        const chatInput = chat.value.chatInput;
+        if (focusElm && focusElm.classList.contains("input-write")) {
+          chatInput.setInputTagRange(chatState.lastFocusNode, chatState.lastOffset);
+        } else {
+          chatInput.restCursorPos(chatInput.vnode, chatInput.cursorIndex);
+        }
+      });
+    }
+    function focusToStart() {
+      if (chat.value && opNode.value) {
+        opNode.value.setCursorNode(
+          opNode.value.getNodeByRank(
+            opNode.value.getRank(0) + opNode.value.getRank(0)
+          ),
+          0
+        );
+      }
+    }
+    function focusToEnd() {
+      if (chat.value && opNode.value) {
+        opNode.value.setCursorNode(
+          opNode.value.getNodeByRank(
+            opNode.value.getRank(-1) + opNode.value.getRank(-1)
+          )
+        );
+      }
+    }
+    function blur() {
+      if (chat.value) {
+        const selection = getSelection();
+        selection.removeAllRanges();
+        chat.value.richText.blur();
+      }
+    }
+    function selectAll() {
+      if (chat.value && opNode.value) {
+        const firstNode = opNode.value.getNodeByRank(
+          opNode.value.getRank(0) + opNode.value.getRank(0)
+        );
+        const lastNode = opNode.value.getNodeByRank(
+          opNode.value.getRank(-1) + opNode.value.getRank(-1)
+        );
+        opNode.value.setSelectNodes(firstNode, lastNode);
+      }
+    }
+    function setSelectTag(key, tagId) {
+      var _a, _b, _c;
+      chatState.wrapCallSelectDialog = false;
+      const tag = (_b = (_a = props.selectList) == null ? void 0 : _a.find((option) => option.key === key)) == null ? void 0 : _b.options.find((tag2) => tag2.id === tagId);
+      if (tag) {
+        (_c = chat.value) == null ? void 0 : _c.setSelectTag(tag, key);
+      }
+    }
+    function setInputTag(key, placeholder, defaultValue) {
+      var _a;
+      (_a = chat.value) == null ? void 0 : _a.setInputTag(key, placeholder, defaultValue);
+    }
+    function setUserTag(userId) {
+      var _a, _b;
+      const user = (_a = props.userList) == null ? void 0 : _a.find((user2) => user2.id === userId);
+      if (user) {
+        (_b = chat.value) == null ? void 0 : _b.setUserTag(user);
+      }
+    }
+    function setCustomTag(prefix, id) {
+      var _a, _b, _c;
+      const custom = (_b = (_a = props.customTrigger) == null ? void 0 : _a.find((option) => option.prefix === prefix)) == null ? void 0 : _b.tagList.find((tag) => tag.id === id);
+      if (custom) {
+        (_c = chat.value) == null ? void 0 : _c.setCustomTag(custom, prefix);
+      }
+    }
+    function setMixTags(tags) {
+      var _a;
+      const chatNodes = tags.map((row, index) => {
+        var _a2;
+        return {
+          type: "gridBox",
+          rank: (_a2 = opNode.value) == null ? void 0 : _a2.getRank(index),
+          children: row.map((cRow) => {
+            return {
+              type: cRow.type,
+              text: cRow.value,
+              html: cRow.value,
+              dataset: {
+                id: cRow.value,
+                name: getNameByTypeId(cRow),
+                prefix: cRow.key,
+                key: cRow.key,
+                placeholder: cRow.placeholder,
+                value: cRow.value
+              }
+            };
+          })
+        };
+      });
+      (_a = opNode.value) == null ? void 0 : _a.coverNodes(chatNodes);
+    }
+    function getNameByTypeId(mixTag) {
+      var _a, _b, _c, _d, _e, _f, _g, _h;
+      const { type, value, key } = mixTag;
+      switch (type) {
+        case "userTag":
+          return ((_b = (_a = props.userList) == null ? void 0 : _a.find((user) => user.id === value)) == null ? void 0 : _b.name) || "";
+        case "selectTag":
+          return ((_e = (_d = (_c = props.selectList) == null ? void 0 : _c.find((row) => row.key === key)) == null ? void 0 : _d.options.find((select) => select.id === value)) == null ? void 0 : _e.name) || "";
+        case "customTag":
+          return ((_h = (_g = (_f = props.customTrigger) == null ? void 0 : _f.find((row) => row.prefix === key)) == null ? void 0 : _g.tagList.find((custom) => custom.id === value)) == null ? void 0 : _h.name) || "";
+        default:
+          return "";
+      }
+    }
+    function setHtml(html) {
+      var _a;
+      (_a = chat.value) == null ? void 0 : _a.insertHtml(html);
+    }
+    function setText(txt) {
+      var _a;
+      (_a = chat.value) == null ? void 0 : _a.insertText(txt);
+    }
+    function openSelectDialog(option) {
+      var _a;
+      chatState.beforeText = option.beforeText || "";
+      chatState.afterText = option.afterText || "";
+      chatState.wrapCallSelectDialog = true;
+      (_a = chat.value) == null ? void 0 : _a.showPCSelectDialog(option.key, option.elm);
+    }
+    function openTipTag(options) {
+      var _a;
+      (_a = chat.value) == null ? void 0 : _a.openTipTag({
+        ...options,
+        codeLabel: "ESC"
+      });
+    }
+    function closeTipTag() {
+      var _a;
+      (_a = chat.value) == null ? void 0 : _a.closeTipTag();
+    }
+    function keydownESC(event) {
+      if (event.key === "Escape") {
+        closeTipTag();
+      }
+    }
+    function customSetUser(user) {
+      chat.value.onceSetTag(user);
+    }
+    function customSetTag(prefix, tag) {
+      chat.value.onceSetCustomTag(tag, prefix);
+    }
+    function updateSelectTag(elm, tag) {
+      var _a, _b, _c;
+      const rank = (_a = opNode.value) == null ? void 0 : _a.getRankByElm(elm.parentElement);
+      if (!rank) {
+        return;
+      }
+      const chatNode = (_b = opNode.value) == null ? void 0 : _b.getNodeByRank(rank);
+      if (!chatNode) {
+        return;
+      }
+      const dataset = chatNode.dataset;
+      dataset.id = tag.id;
+      dataset.name = tag.name;
+      (_c = opNode.value) == null ? void 0 : _c.updateNode(chatNode);
+    }
+    function handleInternalPaste(e) {
+      var _a;
+      const files = (_a = e.clipboardData) == null ? void 0 : _a.files;
+      if ((files == null ? void 0 : files.length) && hasOnPasteFileListener.value) {
+        emits("pasteFile", files[0], files);
+        e.preventDefault();
+      }
+    }
+    watch(
+      () => props.disabled,
+      () => {
+        var _a, _b;
+        props.disabled ? (_a = chat.value) == null ? void 0 : _a.disabled() : (_b = chat.value) == null ? void 0 : _b.enable();
+      }
+    );
+    watch(
+      () => props.placeholder,
+      () => {
+        var _a;
+        (_a = chat.value) == null ? void 0 : _a.updateConfig({
+          placeholder: props.placeholder
+        });
+      }
+    );
+    watch(
+      () => props.maxLength,
+      () => {
+        var _a;
+        (_a = chat.value) == null ? void 0 : _a.updateConfig({
+          maxLength: props.maxLength
+        });
+      }
+    );
+    watch(
+      () => props.submitType,
+      () => {
+        var _a;
+        (_a = chat.value) == null ? void 0 : _a.updateConfig({
+          sendKeyFun: props.submitType === "enter" ? (event) => !event.shiftKey && event.key === "Enter" : (event) => event.shiftKey && event.key === "Enter",
+          wrapKeyFun: props.submitType === "shiftEnter" ? (event) => !event.shiftKey && event.key === "Enter" : (event) => event.shiftKey && event.key === "Enter"
+        });
+      }
+    );
+    watch(
+      () => props.userList,
+      () => {
+        var _a;
+        (_a = chat.value) == null ? void 0 : _a.updateConfig({
+          userList: props.userList
+        });
+      },
+      { deep: true }
+    );
+    watch(
+      () => props.selectList,
+      () => {
+        var _a;
+        (_a = chat.value) == null ? void 0 : _a.updateConfig({
+          selectList: props.selectList
+        });
+      },
+      { deep: true }
+    );
+    watch(
+      () => props.customTrigger,
+      () => {
+        var _a;
+        (_a = chat.value) == null ? void 0 : _a.updateConfig({
+          customTrigger: props.customTrigger
+        });
+      },
+      { deep: true }
+    );
+    onMounted(() => {
+      createChat();
+    });
+    onBeforeUnmount(() => {
+      if (chat.value) {
+        chat.value.dispose();
+        chat.value = void 0;
+        opNode.value = void 0;
+        window.removeEventListener("keydown", keydownESC);
+      }
+    });
+    __expose({
+      getCurrentValue,
+      focusToStart,
+      focusToEnd,
+      blur,
+      selectAll,
+      clear: onClear,
+      setSelectTag,
+      setInputTag,
+      setUserTag,
+      setCustomTag,
+      setMixTags,
+      setHtml,
+      setText,
+      openSelectDialog,
+      customSetUser,
+      customSetTag,
+      updateSelectTag,
+      openTipTag,
+      closeTipTag,
+      chat,
+      // 暴露chat实例对象
+      opNode,
+      // 暴露ChatNode操作对象
+      chatState
+    });
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", {
+        class: "el-editor-sender-wrap",
+        style: normalizeStyle({
+          "--el-editor-sender-header-duration": `${_ctx.headerAnimationTimer}ms`
+        })
+      }, [
+        createVNode(Transition, { name: "slide" }, {
+          default: withCtx(() => [
+            _ctx.$slots.header ? (openBlock(), createElementBlock("div", _hoisted_1, [
+              createElementVNode("div", _hoisted_2, [
+                renderSlot(_ctx.$slots, "header", {}, void 0, true)
+              ])
+            ])) : createCommentVNode("", true)
+          ]),
+          _: 3
+        }),
+        createElementVNode("div", {
+          class: normalizeClass(["el-editor-sender-content", { "content-variant-updown": props.variant === "updown" }]),
+          onMousedown: onContentMouseDown
+        }, [
+          _ctx.$slots.prefix && props.variant === "default" ? (openBlock(), createElementBlock("div", _hoisted_3, [
+            renderSlot(_ctx.$slots, "prefix", {}, void 0, true)
+          ])) : createCommentVNode("", true),
+          createElementVNode("div", {
+            class: "el-editor-sender-chat-room",
+            onMousedown: withModifiers(() => {
+            }, ["stop"])
+          }, [
+            createElementVNode("div", {
+              ref_key: "container",
+              ref: container,
+              style: normalizeStyle({ ..._ctx.customStyle }),
+              class: "el-editor-sender-chat",
+              onPaste: handleInternalPaste
+            }, null, 36)
+          ], 32),
+          props.variant === "default" ? (openBlock(), createElementBlock("div", _hoisted_4, [
+            renderSlot(_ctx.$slots, "action-list", {}, () => [
+              createElementVNode("div", _hoisted_5, [
+                !props.loading ? (openBlock(), createBlock(_sfc_main$1, {
+                  key: 0,
+                  disabled: chatState.isEmpty || props.disabled,
+                  onSubmit
+                }, null, 8, ["disabled"])) : createCommentVNode("", true),
+                props.loading ? (openBlock(), createBlock(LoadingButton, {
+                  key: 1,
+                  onCancel
+                })) : createCommentVNode("", true),
+                props.clearable ? (openBlock(), createBlock(ClearButton, {
+                  key: 2,
+                  disabled: chatState.isEmpty || props.disabled,
+                  onClear
+                }, null, 8, ["disabled"])) : createCommentVNode("", true)
+              ])
+            ], true)
+          ])) : props.variant === "updown" ? (openBlock(), createElementBlock("div", _hoisted_6, [
+            _ctx.$slots.prefix ? (openBlock(), createElementBlock("div", _hoisted_7, [
+              renderSlot(_ctx.$slots, "prefix", {}, void 0, true)
+            ])) : createCommentVNode("", true),
+            createElementVNode("div", _hoisted_8, [
+              renderSlot(_ctx.$slots, "action-list", {}, () => [
+                createElementVNode("div", _hoisted_9, [
+                  !props.loading ? (openBlock(), createBlock(_sfc_main$1, {
+                    key: 0,
+                    disabled: chatState.isEmpty || props.disabled,
+                    onSubmit
+                  }, null, 8, ["disabled"])) : createCommentVNode("", true),
+                  props.loading ? (openBlock(), createBlock(LoadingButton, {
+                    key: 1,
+                    onCancel
+                  })) : createCommentVNode("", true),
+                  props.clearable ? (openBlock(), createBlock(ClearButton, {
+                    key: 2,
+                    disabled: chatState.isEmpty || props.disabled,
+                    onClear
+                  }, null, 8, ["disabled"])) : createCommentVNode("", true)
+                ])
+              ], true)
+            ])
+          ])) : createCommentVNode("", true)
+        ], 34),
+        createVNode(Transition, { name: "slide" }, {
+          default: withCtx(() => [
+            _ctx.$slots.footer ? (openBlock(), createElementBlock("div", _hoisted_10, [
+              renderSlot(_ctx.$slots, "footer", {}, void 0, true)
+            ])) : createCommentVNode("", true)
+          ]),
+          _: 3
+        })
+      ], 4);
+    };
+  }
+});
+const EditorSender = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-545318db"]]);
+export {
+  EditorSender as default
+};
+//# sourceMappingURL=index.js.map

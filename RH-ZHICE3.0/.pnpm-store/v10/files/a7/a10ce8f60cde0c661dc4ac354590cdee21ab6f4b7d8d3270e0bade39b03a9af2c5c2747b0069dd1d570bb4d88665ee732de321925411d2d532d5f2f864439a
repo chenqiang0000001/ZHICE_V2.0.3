@@ -1,0 +1,16 @@
+import { i as isFunction } from "./base-CQAeREZV.js";
+const composeRefs = (...refs) => {
+  return (el) => {
+    refs.forEach((ref) => {
+      if (isFunction(ref)) {
+        ref(el);
+      } else {
+        ref.value = el;
+      }
+    });
+  };
+};
+export {
+  composeRefs as c
+};
+//# sourceMappingURL=refs-BeyYFJDx.js.map

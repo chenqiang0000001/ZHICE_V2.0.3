@@ -1,0 +1,9 @@
+import { b as baseClone } from "./_baseClone-BAkGok7f.js";
+var CLONE_DEEP_FLAG = 1, CLONE_SYMBOLS_FLAG = 4;
+function cloneDeep(value) {
+  return baseClone(value, CLONE_DEEP_FLAG | CLONE_SYMBOLS_FLAG);
+}
+export {
+  cloneDeep as c
+};
+//# sourceMappingURL=cloneDeep-DbdcFN80.js.map

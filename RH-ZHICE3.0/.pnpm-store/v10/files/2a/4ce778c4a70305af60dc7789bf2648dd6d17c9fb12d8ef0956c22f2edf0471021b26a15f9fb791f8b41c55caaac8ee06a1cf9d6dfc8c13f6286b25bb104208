@@ -1,0 +1,75 @@
+import { defineComponent, mergeDefaults, useSlots, computed, createElementBlock, openBlock, createVNode, unref, mergeProps, createSlots, renderList, withCtx, createBlock, resolveDynamicComponent, normalizeProps, guardReactiveProps, renderSlot } from "vue";
+import { u as useShiki } from "./useShiki-Dq4iYLi9.js";
+import { e as useMarkdownContext, d as MarkdownRendererAsync, D as DEFAULT_PROPS } from "./index-NowKXlfd.js";
+const _hoisted_1 = { class: "elx-xmarkdown-container" };
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: /* @__PURE__ */ mergeDefaults({
+    allowHtml: { type: Boolean },
+    enableLatex: { type: Boolean },
+    enableAnimate: { type: Boolean },
+    enableBreaks: { type: Boolean },
+    codeXProps: {},
+    codeXRender: {},
+    codeXSlot: {},
+    codeHighlightTheme: {},
+    remarkPluginsAhead: {},
+    rehypePluginsAhead: {},
+    defaultThemeMode: {},
+    needViewCodeBtn: { type: Boolean },
+    secureViewCode: { type: Boolean },
+    viewCodeModalOptions: {},
+    mermaidConfig: {},
+    langs: {},
+    themes: {},
+    colorReplacements: {},
+    markdown: {},
+    customAttrs: {},
+    remarkPlugins: {},
+    rehypePlugins: {},
+    sanitize: { type: Boolean },
+    sanitizeOptions: {},
+    rehypeOptions: {}
+  }, DEFAULT_PROPS),
+  setup(__props) {
+    const props = __props;
+    const slots = useSlots();
+    const customComponents = useMarkdownContext();
+    const colorReplacementsComputed = computed(() => {
+      return props.colorReplacements;
+    });
+    const needViewCodeBtnComputed = computed(() => {
+      return props.needViewCodeBtn;
+    });
+    useShiki();
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", _hoisted_1, [
+        createVNode(unref(MarkdownRendererAsync), mergeProps(props, {
+          "color-replacements": unref(colorReplacementsComputed),
+          "need-view-code-btn": unref(needViewCodeBtnComputed)
+        }), createSlots({ _: 2 }, [
+          renderList(unref(customComponents), (slot, name) => {
+            return {
+              name,
+              fn: withCtx((slotProps) => [
+                (openBlock(), createBlock(resolveDynamicComponent(slot), normalizeProps(guardReactiveProps(slotProps)), null, 16))
+              ])
+            };
+          }),
+          renderList(unref(slots), (_, name) => {
+            return {
+              name,
+              fn: withCtx((slotProps) => [
+                renderSlot(_ctx.$slots, name, normalizeProps(guardReactiveProps(slotProps)))
+              ])
+            };
+          })
+        ]), 1040, ["color-replacements", "need-view-code-btn"])
+      ]);
+    };
+  }
+});
+export {
+  _sfc_main as _
+};
+//# sourceMappingURL=index.vue_vue_type_script_setup_true_lang-Dg4FXN00.js.map

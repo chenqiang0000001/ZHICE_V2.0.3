@@ -1,0 +1,7 @@
+function isUndefined(value) {
+  return value === void 0;
+}
+export {
+  isUndefined as i
+};
+//# sourceMappingURL=isUndefined-Ikng25Pb.js.map

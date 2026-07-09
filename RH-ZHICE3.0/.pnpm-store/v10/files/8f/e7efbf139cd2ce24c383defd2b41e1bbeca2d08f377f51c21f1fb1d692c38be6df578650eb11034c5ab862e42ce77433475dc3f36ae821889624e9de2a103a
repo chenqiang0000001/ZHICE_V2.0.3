@@ -1,0 +1,4 @@
+import { type TableOptions } from "@tiptap/extension-table";
+import type { ExtensionOptions } from '../../types';
+declare const Table: import('../../tiptap/vue-3').Node<ExtensionOptions & TableOptions, any>;
+export default Table;

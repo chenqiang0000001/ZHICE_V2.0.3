@@ -1,0 +1,294 @@
+import { E as ElIcon } from "../../base-CQAeREZV.js";
+import { ref, onMounted, onBeforeUnmount, defineComponent, watch, nextTick, computed, createElementBlock, openBlock, createElementVNode, createCommentVNode, normalizeClass, Fragment, renderList, createBlock, createSlots, withCtx, renderSlot, unref, normalizeStyle, createVNode } from "vue";
+import { ArrowDownBold } from "@element-plus/icons-vue";
+import Bubble from "../Bubble/index.js";
+import loadingBg from "./loading.js";
+import '../../style.css';/* empty css                                                                                 */
+import { _ as _export_sfc } from "../../_plugin-vue_export-helper-1tPrXgE0.js";
+const useScrollDetector = (elementRef) => {
+  const hasVertical = ref(false);
+  const hasHorizontal = ref(false);
+  const check = () => {
+    const el = elementRef.value;
+    if (!el)
+      return;
+    hasVertical.value = el.scrollHeight > el.clientHeight;
+    hasHorizontal.value = el.scrollWidth > el.clientWidth;
+  };
+  onMounted(() => {
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(elementRef.value);
+    onBeforeUnmount(() => observer.disconnect());
+  });
+  return {
+    hasVertical,
+    // 是否有纵向滚动条
+    hasHorizontal,
+    // 是否有横向滚动条
+    check
+    // 检查滚动条状态
+  };
+};
+const _hoisted_1 = { class: "el-bubble-list-wrapper" };
+const TOLERANCE = 30;
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: {
+    list: { default: () => [] },
+    autoScroll: { type: Boolean, default: true },
+    maxHeight: { default: "" },
+    triggerIndices: { default: "only-last" },
+    showBackButton: { type: Boolean, default: true },
+    backButtonThreshold: { default: 80 },
+    backButtonPosition: { default: () => {
+      return { bottom: "20px", left: "calc(50% - 19px)" };
+    } },
+    alwaysShowScrollbar: { type: Boolean, default: false },
+    btnLoading: { type: Boolean, default: true },
+    btnColor: { default: "#409EFF" },
+    btnIconSize: { default: 24 }
+  },
+  emits: ["complete"],
+  setup(__props, { expose: __expose, emit: __emit }) {
+    const props = __props;
+    const emits = __emit;
+    function initStyle() {
+      document.documentElement.style.setProperty(
+        "--el-bubble-list-max-height",
+        props.maxHeight || "100%"
+      );
+      document.documentElement.style.setProperty(
+        "--el-bubble-list-btn-size",
+        `${props.btnIconSize}px`
+      );
+    }
+    onMounted(() => {
+      initStyle();
+    });
+    watch(
+      () => [props.maxHeight, props.btnIconSize],
+      () => {
+        initStyle();
+      }
+    );
+    const scrollContainer = ref(null);
+    const { hasVertical } = useScrollDetector(scrollContainer);
+    const stopAutoScrollToBottom = ref(false);
+    const resizeObserver = ref(null);
+    const showBackToBottom = ref(false);
+    watch(
+      () => props.list.length,
+      () => {
+        if (props.list && props.list.length > 0) {
+          nextTick(() => {
+            if (props.autoScroll) {
+              autoScroll();
+            }
+          });
+        }
+      },
+      { immediate: true }
+    );
+    function scrollToTop() {
+      stopAutoScrollToBottom.value = true;
+      nextTick(() => {
+        scrollContainer.value.scrollTop = 0;
+      });
+    }
+    function scrollToBottom() {
+      try {
+        if (scrollContainer.value && scrollContainer.value.scrollHeight) {
+          nextTick(() => {
+            scrollContainer.value.scrollTop = scrollContainer.value.scrollHeight;
+            stopAutoScrollToBottom.value = false;
+          });
+        }
+      } catch (error) {
+      }
+    }
+    function scrollToBubble(index) {
+      const container = scrollContainer.value;
+      if (!container)
+        return;
+      const bubbles = container.querySelectorAll(".el-bubble");
+      if (index >= bubbles.length)
+        return;
+      stopAutoScrollToBottom.value = true;
+      const targetBubble = bubbles[index];
+      const containerRect = container.getBoundingClientRect();
+      const bubbleRect = targetBubble.getBoundingClientRect();
+      const scrollPosition = bubbleRect.top - containerRect.top + container.scrollTop;
+      container.scrollTo({
+        top: scrollPosition,
+        behavior: "smooth"
+      });
+    }
+    function autoScroll() {
+      if (scrollContainer.value) {
+        const listBubbles = scrollContainer.value.querySelectorAll(
+          ".el-bubble-content-wrapper"
+        );
+        const secondLastItem = listBubbles[listBubbles.length - 2];
+        const { top, bottom } = secondLastItem.getBoundingClientRect();
+        const { top: containerTop, bottom: containerBottom } = scrollContainer.value.getBoundingClientRect();
+        const isVisible = top < containerBottom && bottom > containerTop;
+        if (isVisible) {
+          scrollToBottom();
+          stopAutoScrollToBottom.value = false;
+        }
+        if (resizeObserver.value) {
+          resizeObserver.value.disconnect();
+        }
+        const lastItem = listBubbles[listBubbles.length - 1];
+        if (lastItem) {
+          resizeObserver.value = new ResizeObserver(() => {
+            if (!stopAutoScrollToBottom.value) {
+              scrollToBottom();
+            }
+          });
+          resizeObserver.value.observe(lastItem);
+        }
+      }
+    }
+    const completeMap = ref({});
+    const typingList = computed(
+      () => props.list.map((item, _index_) => ({ ...item, _index_ })).filter((item) => item.typing)
+    );
+    function handleBubbleComplete(index, instance) {
+      var _a;
+      switch (props.triggerIndices) {
+        case "only-last":
+          if (index === ((_a = typingList.value[typingList.value.length - 1]) == null ? void 0 : _a._index_)) {
+            emits("complete", instance, index);
+          }
+          break;
+        case "all":
+          completeMap.value[index] = instance;
+          if (Object.keys(completeMap.value).length === typingList.value.length) {
+            emits("complete", instance, index);
+          }
+          break;
+        default:
+          props.triggerIndices.includes(index) && emits("complete", instance, index);
+          break;
+      }
+    }
+    function handleScroll() {
+      if (scrollContainer.value) {
+        const { scrollTop, scrollHeight, clientHeight } = scrollContainer.value;
+        const distanceToBottom = scrollHeight - (scrollTop + clientHeight);
+        showBackToBottom.value = props.showBackButton && distanceToBottom > props.backButtonThreshold;
+        stopAutoScrollToBottom.value = scrollHeight - scrollTop - clientHeight > TOLERANCE;
+      }
+    }
+    __expose({
+      scrollToTop,
+      scrollToBottom,
+      scrollToBubble
+    });
+    return (_ctx, _cache) => {
+      const _component_el_icon = ElIcon;
+      return openBlock(), createElementBlock("div", _hoisted_1, [
+        createElementVNode("div", {
+          ref_key: "scrollContainer",
+          ref: scrollContainer,
+          class: normalizeClass(["el-bubble-list", { "always-scrollbar": props.alwaysShowScrollbar }]),
+          onScroll: handleScroll
+        }, [
+          (openBlock(true), createElementBlock(Fragment, null, renderList(_ctx.list, (item, index) => {
+            return openBlock(), createBlock(Bubble, {
+              key: index,
+              content: item.content,
+              placement: item.placement,
+              loading: item.loading,
+              shape: item.shape,
+              variant: item.variant,
+              "is-markdown": item.isMarkdown,
+              "is-fog": item.isFog,
+              typing: item.typing,
+              "max-width": item.maxWidth,
+              avatar: item.avatar,
+              "avatar-size": item.avatarSize,
+              "avatar-gap": item.avatarGap,
+              "avatar-shape": item.avatarShape,
+              "avatar-src-set": item.avatarSrcSet,
+              "avatar-alt": item.avatarAlt,
+              "avatar-fit": item.avatarFit,
+              "no-style": item.noStyle,
+              onFinish: (instance) => handleBubbleComplete(index, instance)
+            }, createSlots({ _: 2 }, [
+              _ctx.$slots.avatar ? {
+                name: "avatar",
+                fn: withCtx(() => [
+                  renderSlot(_ctx.$slots, "avatar", { item }, void 0, true)
+                ]),
+                key: "0"
+              } : void 0,
+              _ctx.$slots.header ? {
+                name: "header",
+                fn: withCtx(() => [
+                  renderSlot(_ctx.$slots, "header", { item }, void 0, true)
+                ]),
+                key: "1"
+              } : void 0,
+              _ctx.$slots.content ? {
+                name: "content",
+                fn: withCtx(() => [
+                  renderSlot(_ctx.$slots, "content", { item }, void 0, true)
+                ]),
+                key: "2"
+              } : void 0,
+              _ctx.$slots.footer ? {
+                name: "footer",
+                fn: withCtx(() => [
+                  renderSlot(_ctx.$slots, "footer", { item }, void 0, true)
+                ]),
+                key: "3"
+              } : void 0,
+              _ctx.$slots.loading ? {
+                name: "loading",
+                fn: withCtx(() => [
+                  renderSlot(_ctx.$slots, "loading", { item }, void 0, true)
+                ]),
+                key: "4"
+              } : void 0
+            ]), 1032, ["content", "placement", "loading", "shape", "variant", "is-markdown", "is-fog", "typing", "max-width", "avatar", "avatar-size", "avatar-gap", "avatar-shape", "avatar-src-set", "avatar-alt", "avatar-fit", "no-style", "onFinish"]);
+          }), 128))
+        ], 34),
+        unref(showBackToBottom) && unref(hasVertical) ? (openBlock(), createElementBlock("div", {
+          key: 0,
+          class: normalizeClass(["el-bubble-list-default-back-button", {
+            "el-bubble-list-back-to-bottom-solt": _ctx.$slots.backToBottom
+          }]),
+          style: normalizeStyle({
+            bottom: _ctx.backButtonPosition.bottom,
+            left: _ctx.backButtonPosition.left
+          }),
+          onClick: scrollToBottom
+        }, [
+          renderSlot(_ctx.$slots, "backToBottom", {}, () => [
+            createVNode(_component_el_icon, {
+              class: "el-bubble-list-back-to-bottom-icon",
+              style: normalizeStyle({ color: props.btnColor })
+            }, {
+              default: withCtx(() => [
+                createVNode(unref(ArrowDownBold)),
+                props.btnLoading ? (openBlock(), createBlock(loadingBg, {
+                  key: 0,
+                  class: "back-to-bottom-loading-svg-bg"
+                })) : createCommentVNode("", true)
+              ]),
+              _: 1
+            }, 8, ["style"])
+          ], true)
+        ], 6)) : createCommentVNode("", true)
+      ]);
+    };
+  }
+});
+const BubbleList = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-8df40316"]]);
+export {
+  BubbleList as default
+};
+//# sourceMappingURL=index.js.map

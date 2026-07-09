@@ -1,0 +1,82 @@
+version: '3.8'
+
+services:
+  # PostgreSQL 数据库
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: zhice_platform_dev
+      POSTGRES_USER: zhice_user
+      POSTGRES_PASSWORD: zhice_password
+    volumes:
+      - postgres_dev_data:/var/lib/postgresql/data
+    ports:
+      - "0.0.0.0:5432:5432"  # 允许外部访问数据库
+
+  # Redis 缓存和消息队列
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_dev_data:/data
+    ports:
+      - "0.0.0.0:6379:6379"  # 允许外部访问 Redis
+
+  # Django 后端服务（开发模式）
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - DEBUG=True
+      - DJANGO_SETTINGS_MODULE=config.settings.development
+      - ALLOWED_HOSTS=*  # 允许所有主机访问
+    env_file:
+      - .env.dev
+    ports:
+      - "0.0.0.0:8000:8000"  # 允许外部访问后端 API
+    depends_on:
+      - db
+      - redis
+
+  # Celery 异步任务处理（开发模式）
+  celery:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.dev
+    command: celery -A config worker -l debug
+    volumes:
+      - ./backend:/app
+    environment:
+      - DEBUG=True
+      - DJANGO_SETTINGS_MODULE=config.settings.development
+    env_file:
+      - .env.dev
+    depends_on:
+      - db
+      - redis
+      - backend
+
+  # React 前端服务（开发模式）
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    command: npm run dev -- --host 0.0.0.0
+    volumes:
+      - ./frontend/project-bolt-sb1-mgmhzuwz/project:/app
+      - /app/node_modules
+    ports:
+      - "0.0.0.0:3000:3000"  # 允许外部访问前端
+    environment:
+      - NODE_ENV=development
+      - VITE_API_URL=http://localhost:8000
+
+volumes:
+  postgres_dev_data:
+  redis_dev_data:

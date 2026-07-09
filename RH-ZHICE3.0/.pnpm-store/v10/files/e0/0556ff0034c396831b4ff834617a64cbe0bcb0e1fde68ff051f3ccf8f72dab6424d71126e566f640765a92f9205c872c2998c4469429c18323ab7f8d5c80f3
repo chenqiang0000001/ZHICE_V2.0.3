@@ -1,0 +1,52 @@
+import type { Component } from "vue";
+import type { Editor } from '../../tiptap/vue-3';
+declare const _default: import("vue").DefineComponent<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        default: undefined;
+    };
+    title: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    icon: {
+        type: import("vue").PropType<Component>;
+        default: undefined;
+    };
+    action: {
+        type: import("vue").PropType<() => void>;
+        default: undefined;
+    };
+    description: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+}, {}, unknown, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        default: undefined;
+    };
+    title: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    icon: {
+        type: import("vue").PropType<Component>;
+        default: undefined;
+    };
+    action: {
+        type: import("vue").PropType<() => void>;
+        default: undefined;
+    };
+    description: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+}>>, {
+    editor: Editor;
+    title: string;
+    icon: Component;
+    action: () => void;
+    description: string;
+}, {}>;
+export default _default;

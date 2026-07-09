@@ -1,0 +1,19 @@
+{
+  "name": "@arco-themes/vue-metersphere-v3",
+  "version": "0.0.2",
+  "description": "",
+  "author": "ba1q1",
+  "owners": [],
+  "license": "MIT",
+  "unpkg": "latest",
+  "peerDependencies": {
+    "@arco-design/web-vue": "^2.55.3"
+  },
+  "sideEffects": [
+    "*.less",
+    "*.css"
+  ],
+  "customIcon": {},
+  "depLibrary": "@arco-design/web-vue",
+  "tag": "latest"
+}

@@ -1,0 +1,6 @@
+export declare const useBoolean: (defaultValue?: boolean) => {
+    state: import("vue").Ref<boolean>;
+    toggle: () => void;
+    setTrue: () => void;
+    setFalse: () => void;
+};

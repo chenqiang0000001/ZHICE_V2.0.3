@@ -1,0 +1,6 @@
+import { EventHandler, keyEvent, KeyFilter, Target } from './constants';
+export declare type EventOption = {
+    events?: Array<keyEvent>;
+    target?: Target;
+};
+export declare function useKeyPress(keyFilter: KeyFilter, eventHandler?: EventHandler, option?: EventOption): void;

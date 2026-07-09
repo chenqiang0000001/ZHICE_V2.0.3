@@ -1,0 +1,14 @@
+import { Ref } from 'vue-demi';
+import { BasicTarget } from '../utils/dom';
+export interface Options {
+    onExitFull?: () => void;
+    onFull?: () => void;
+}
+export interface Result {
+    isFullscreen: Ref<boolean>;
+    setFull: () => void;
+    exitFull: () => void;
+    toggleFull: () => void;
+    ref?: Ref;
+}
+export declare function useFullscreen(target: BasicTarget, options?: Options): Result;

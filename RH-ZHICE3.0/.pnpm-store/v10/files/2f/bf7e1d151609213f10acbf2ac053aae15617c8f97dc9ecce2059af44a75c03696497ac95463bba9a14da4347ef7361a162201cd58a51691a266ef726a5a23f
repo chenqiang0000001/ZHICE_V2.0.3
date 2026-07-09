@@ -1,0 +1,9 @@
+import { APP_CONFIG_PROVIDE_KEY, DEFAULT_APP_CONFIG } from "./constants.js";
+import { inject } from "vue";
+function useConfigProvider() {
+  return inject(APP_CONFIG_PROVIDE_KEY, DEFAULT_APP_CONFIG);
+}
+export {
+  useConfigProvider
+};
+//# sourceMappingURL=hooks.js.map

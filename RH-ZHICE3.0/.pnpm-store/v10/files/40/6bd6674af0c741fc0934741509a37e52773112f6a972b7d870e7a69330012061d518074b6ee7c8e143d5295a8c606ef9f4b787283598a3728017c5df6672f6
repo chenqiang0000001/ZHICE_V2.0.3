@@ -1,0 +1,4 @@
+import type { HistoryOptions } from "@tiptap/extension-history";
+import type { ExtensionOptions } from '../../types';
+declare const History: import('../../tiptap/vue-3').Extension<ExtensionOptions & HistoryOptions, any>;
+export default History;

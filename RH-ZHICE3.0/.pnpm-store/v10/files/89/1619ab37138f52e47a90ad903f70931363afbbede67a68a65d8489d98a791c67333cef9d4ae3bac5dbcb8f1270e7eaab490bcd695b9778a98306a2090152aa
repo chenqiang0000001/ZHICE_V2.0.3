@@ -1,0 +1,49 @@
+import type { Editor } from '../../tiptap/vue-3';
+declare const _default: __VLS_WithTemplateSlots<import("vue").DefineComponent<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        required: true;
+    };
+    selected: {
+        type: import("vue").PropType<boolean>;
+        required: true;
+        default: boolean;
+    };
+    getPos: {
+        type: import("vue").PropType<() => number>;
+        required: true;
+    };
+    deleteNode: {
+        type: import("vue").PropType<() => void>;
+        required: true;
+    };
+}, {}, unknown, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        required: true;
+    };
+    selected: {
+        type: import("vue").PropType<boolean>;
+        required: true;
+        default: boolean;
+    };
+    getPos: {
+        type: import("vue").PropType<() => number>;
+        required: true;
+    };
+    deleteNode: {
+        type: import("vue").PropType<() => void>;
+        required: true;
+    };
+}>>, {
+    selected: boolean;
+}, {}>, {
+    content?(_: {}): any;
+    actions?(_: {}): any;
+}>;
+export default _default;
+type __VLS_WithTemplateSlots<T, S> = T & {
+    new (): {
+        $slots: S;
+    };
+};

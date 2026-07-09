@@ -1,0 +1,35 @@
+import { CircleClose, CircleCheck, Loading, Close, InfoFilled, CircleCloseFilled, WarningFilled, SuccessFilled } from "@element-plus/icons-vue";
+import { d as definePropType } from "./base-CQAeREZV.js";
+const componentSizes = ["", "default", "small", "large"];
+const iconPropType = definePropType([
+  String,
+  Object,
+  Function
+]);
+const CloseComponents = {
+  Close
+};
+const TypeComponents = {
+  Close
+};
+const TypeComponentsMap = {
+  primary: InfoFilled,
+  success: SuccessFilled,
+  warning: WarningFilled,
+  error: CircleCloseFilled,
+  info: InfoFilled
+};
+const ValidateComponentsMap = {
+  validating: Loading,
+  success: CircleCheck,
+  error: CircleClose
+};
+export {
+  CloseComponents as C,
+  TypeComponentsMap as T,
+  ValidateComponentsMap as V,
+  TypeComponents as a,
+  componentSizes as c,
+  iconPropType as i
+};
+//# sourceMappingURL=icon-CB6ae5n8.js.map

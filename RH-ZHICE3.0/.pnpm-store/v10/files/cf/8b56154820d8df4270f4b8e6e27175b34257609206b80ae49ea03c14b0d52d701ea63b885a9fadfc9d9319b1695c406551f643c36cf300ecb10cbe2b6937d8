@@ -1,0 +1,4 @@
+import type { HeadingOptions } from "@tiptap/extension-heading";
+import type { ExtensionOptions } from '../../types';
+declare const Blockquote: import('../../tiptap/vue-3').Node<ExtensionOptions & HeadingOptions, any>;
+export default Blockquote;

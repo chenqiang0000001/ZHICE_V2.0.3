@@ -1,0 +1,10 @@
+import { Ref } from 'vue-demi';
+export interface UseUrlStateOptions {
+    localStorageKey?: string;
+    detectNumber?: boolean;
+}
+interface UrlState {
+    [key: string]: any;
+}
+export declare function useUrlState<S extends UrlState = UrlState>(routerPushFn: (path: string) => void, initialState?: S | (() => S), options?: UseUrlStateOptions): Ref<S>;
+export {};

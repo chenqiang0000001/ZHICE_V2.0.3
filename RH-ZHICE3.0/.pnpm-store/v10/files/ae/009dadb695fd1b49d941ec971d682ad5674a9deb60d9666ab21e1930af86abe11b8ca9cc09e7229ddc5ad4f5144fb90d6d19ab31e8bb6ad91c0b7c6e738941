@@ -1,0 +1,4 @@
+import type { BlockquoteOptions } from "@tiptap/extension-blockquote";
+import type { ExtensionOptions } from '../../types';
+declare const Blockquote: import('../../tiptap/vue-3').Node<ExtensionOptions & BlockquoteOptions, any>;
+export default Blockquote;

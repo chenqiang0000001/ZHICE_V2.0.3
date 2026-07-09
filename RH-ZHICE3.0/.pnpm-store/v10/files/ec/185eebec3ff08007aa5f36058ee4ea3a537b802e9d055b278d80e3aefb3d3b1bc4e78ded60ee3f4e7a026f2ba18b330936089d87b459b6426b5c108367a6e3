@@ -1,0 +1,61 @@
+import type { Component } from "vue";
+import type { Editor } from '../../tiptap/vue-3';
+declare const _default: import("vue").DefineComponent<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        default: undefined;
+    };
+    title: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    disabled: {
+        type: import("vue").PropType<boolean>;
+        default: boolean;
+    };
+    isActive: {
+        type: import("vue").PropType<boolean>;
+        default: boolean;
+    };
+    icon: {
+        type: import("vue").PropType<Component>;
+        default: undefined;
+    };
+    action: {
+        type: import("vue").PropType<() => void>;
+        default: undefined;
+    };
+}, {}, unknown, {}, {}, import("vue").ComponentOptionsMixin, import("vue").ComponentOptionsMixin, {}, string, import("vue").VNodeProps & import("vue").AllowedComponentProps & import("vue").ComponentCustomProps, Readonly<import("vue").ExtractPropTypes<{
+    editor: {
+        type: import("vue").PropType<Editor>;
+        default: undefined;
+    };
+    title: {
+        type: import("vue").PropType<string>;
+        default: undefined;
+    };
+    disabled: {
+        type: import("vue").PropType<boolean>;
+        default: boolean;
+    };
+    isActive: {
+        type: import("vue").PropType<boolean>;
+        default: boolean;
+    };
+    icon: {
+        type: import("vue").PropType<Component>;
+        default: undefined;
+    };
+    action: {
+        type: import("vue").PropType<() => void>;
+        default: undefined;
+    };
+}>>, {
+    editor: Editor;
+    title: string;
+    disabled: boolean;
+    isActive: boolean;
+    icon: Component;
+    action: () => void;
+}, {}>;
+export default _default;

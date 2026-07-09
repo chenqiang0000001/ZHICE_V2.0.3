@@ -1,0 +1,2 @@
+import { UseRequestOptions } from './types';
+export declare const DefaultOptions: UseRequestOptions<any, any[], any>;

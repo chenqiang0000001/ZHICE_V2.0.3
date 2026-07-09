@@ -1,0 +1,5 @@
+import { Options } from 'markdown-it';
+import { ConfigProviderProps } from './types';
+export declare const APP_CONFIG_PROVIDE_KEY: unique symbol;
+export declare const DEFAULT_MD_CONFIG: Options;
+export declare const DEFAULT_APP_CONFIG: ConfigProviderProps;

@@ -1,0 +1,33 @@
+# ============================================================================
+# 瑞辉智测平台 - Python 测试环境依赖
+# ============================================================================
+
+# 包含生产环境依赖
+-r requirements.txt
+
+# 测试框架
+pytest>=7.4.0
+pytest-django>=4.5.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+pytest-xdist>=3.3.0
+pytest-html>=3.2.0
+pytest-json-report>=1.5.0
+
+# 测试数据生成
+factory-boy>=3.3.0
+faker>=19.0.0
+
+# 测试工具
+responses>=0.23.0  # HTTP 请求模拟
+freezegun>=1.2.0   # 时间模拟
+parameterized>=0.9.0  # 参数化测试
+
+# 性能测试
+locust>=2.17.0
+
+# 代码覆盖率
+coverage>=7.3.0
+
+# 测试数据库
+django-test-plus>=2.2.0

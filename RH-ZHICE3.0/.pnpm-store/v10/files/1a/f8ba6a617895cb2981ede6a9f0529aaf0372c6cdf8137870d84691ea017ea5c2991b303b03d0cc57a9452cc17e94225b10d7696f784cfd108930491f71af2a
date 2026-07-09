@@ -1,0 +1,66 @@
+import Attachments from "./Attachments/index.js";
+import Bubble from "./Bubble/index.js";
+import BubbleList from "./BubbleList/index.js";
+import ConfigProvider from "./ConfigProvider/index.js";
+import Conversations from "./Conversations/index.js";
+import EditorSender from "./EditorSender/index.js";
+import { F as FilesCard } from "../index-DZK9c0xw.js";
+import MentionSender from "./MentionSender/index.js";
+import Prompts from "./Prompts/index.js";
+import Sender from "./Sender/index.js";
+import Thinking from "./Thinking/index.js";
+import ThoughtChain from "./ThoughtChain/index.js";
+import Typewriter from "./Typewriter/index.js";
+import Welcome from "./Welcome/index.js";
+import { _ as _sfc_main } from "../index.vue_vue_type_script_setup_true_lang-BS0lNfoF.js";
+import { _ as _sfc_main$1 } from "../index.vue_vue_type_script_setup_true_lang-Dg4FXN00.js";
+import { usePrism } from "./hooks/usePrism.js";
+import { useRecord } from "./hooks/useRecord.js";
+import { useSend } from "./hooks/useSend.js";
+import { useXStream } from "./hooks/useXStream.js";
+import { XRequest } from "./hooks/XRequest.js";
+const ElementPlusX = {
+  install(app) {
+    app.component("Attachments", Attachments);
+    app.component("Bubble", Bubble);
+    app.component("BubbleList", BubbleList);
+    app.component("ConfigProvider", ConfigProvider);
+    app.component("Conversations", Conversations);
+    app.component("EditorSender", EditorSender);
+    app.component("FilesCard", FilesCard);
+    app.component("MentionSender", MentionSender);
+    app.component("Prompts", Prompts);
+    app.component("Sender", Sender);
+    app.component("Thinking", Thinking);
+    app.component("ThoughtChain", ThoughtChain);
+    app.component("Typewriter", Typewriter);
+    app.component("Welcome", Welcome);
+    app.component("XMarkdown", _sfc_main);
+    app.component("XMarkdownAsync", _sfc_main$1);
+  }
+};
+export {
+  Attachments,
+  Bubble,
+  BubbleList,
+  ConfigProvider,
+  Conversations,
+  EditorSender,
+  FilesCard,
+  MentionSender,
+  Prompts,
+  Sender,
+  Thinking,
+  ThoughtChain,
+  Typewriter,
+  Welcome,
+  _sfc_main as XMarkdown,
+  _sfc_main$1 as XMarkdownAsync,
+  XRequest,
+  ElementPlusX as default,
+  usePrism,
+  useRecord,
+  useSend,
+  useXStream
+};
+//# sourceMappingURL=index.js.map

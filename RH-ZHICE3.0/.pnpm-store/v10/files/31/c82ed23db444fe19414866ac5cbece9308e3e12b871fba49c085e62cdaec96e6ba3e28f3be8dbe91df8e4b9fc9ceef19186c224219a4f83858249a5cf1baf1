@@ -1,0 +1,1 @@
+{"version":3,"file":"hooks.js","sources":["../../../src/components/ConfigProvider/hooks.ts"],"sourcesContent":["import { APP_CONFIG_PROVIDE_KEY, DEFAULT_APP_CONFIG } from './constants';\n\nexport function useConfigProvider() {\n  return inject(APP_CONFIG_PROVIDE_KEY, DEFAULT_APP_CONFIG);\n}\n"],"names":[],"mappings":";;AAEO,SAAS,oBAAoB;AAClC,SAAO,OAAO,wBAAwB,kBAAkB;AAC1D;"}

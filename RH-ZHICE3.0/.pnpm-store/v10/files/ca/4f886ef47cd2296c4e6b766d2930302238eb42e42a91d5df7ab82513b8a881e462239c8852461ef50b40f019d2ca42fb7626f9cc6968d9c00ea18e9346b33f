@@ -1,0 +1,4 @@
+import type { SuperscriptExtensionOptions } from "@tiptap/extension-superscript";
+import type { ExtensionOptions } from '../../types';
+declare const Superscript: import('../../tiptap/vue-3').Mark<ExtensionOptions & SuperscriptExtensionOptions, any>;
+export default Superscript;

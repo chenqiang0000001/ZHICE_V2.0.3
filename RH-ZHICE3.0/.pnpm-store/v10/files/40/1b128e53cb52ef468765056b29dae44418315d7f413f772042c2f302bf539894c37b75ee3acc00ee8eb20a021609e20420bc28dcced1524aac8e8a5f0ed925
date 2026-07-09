@@ -1,0 +1,4 @@
+import type { UnderlineOptions } from "@tiptap/extension-underline";
+import type { ExtensionOptions } from '../../types';
+declare const Underline: import('../../tiptap/vue-3').Mark<ExtensionOptions & UnderlineOptions, any>;
+export default Underline;

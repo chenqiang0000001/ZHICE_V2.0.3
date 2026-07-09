@@ -1,0 +1,4 @@
+import type { ParagraphOptions } from "@tiptap/extension-paragraph";
+import type { ExtensionOptions } from '../../types';
+declare const Paragraph: import("@tiptap/core").Node<ExtensionOptions & ParagraphOptions, any>;
+export default Paragraph;

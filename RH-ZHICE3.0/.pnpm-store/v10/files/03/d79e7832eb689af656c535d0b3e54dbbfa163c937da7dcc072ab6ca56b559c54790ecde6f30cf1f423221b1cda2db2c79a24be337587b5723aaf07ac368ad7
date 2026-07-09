@@ -1,0 +1,192 @@
+import { defineComponent, ref, computed, toRef, watch, onUnmounted, createElementBlock, openBlock, createElementVNode, unref, normalizeStyle, normalizeClass } from "vue";
+import { p as purify } from "../../purify.es-DsYfPu6-.js";
+import { useConfigProvider } from "../ConfigProvider/hooks.js";
+import { _ as _export_sfc } from "../../_plugin-vue_export-helper-1tPrXgE0.js";
+import './index.css';const _hoisted_1 = ["innerHTML"];
+const _sfc_main = /* @__PURE__ */ defineComponent({
+  __name: "index",
+  props: {
+    content: { default: "" },
+    isMarkdown: { type: Boolean, default: false },
+    typing: { type: [Boolean, Object], default: false },
+    isFog: { type: [Boolean, Object], default: false },
+    highlight: {},
+    mdPlugins: {}
+  },
+  emits: ["start", "writing", "finish"],
+  setup(__props, { expose: __expose, emit: __emit }) {
+    const props = __props;
+    const emits = __emit;
+    const configProvider = useConfigProvider();
+    const { md } = configProvider;
+    const markdownContentRef = ref(null);
+    const typeWriterRef = ref(null);
+    function initMarkdownPlugins() {
+      var _a, _b;
+      if ((_a = configProvider.mdPlugins) == null ? void 0 : _a.length) {
+        configProvider.mdPlugins.forEach((plugin) => {
+          md == null ? void 0 : md.use(plugin);
+        });
+      }
+      if ((_b = props.mdPlugins) == null ? void 0 : _b.length) {
+        props.mdPlugins.forEach((plugin) => {
+          md == null ? void 0 : md.use(plugin);
+        });
+      }
+    }
+    initMarkdownPlugins();
+    const typingIndex = ref(0);
+    const isTyping = ref(false);
+    let timer = null;
+    const contentCache = ref("");
+    const mergedConfig = computed(() => {
+      const defaultConfig = {
+        step: typeof props.typing === "object" ? props.typing.step ?? 2 : 2,
+        interval: typeof props.typing === "object" ? props.typing.interval ?? 50 : 50,
+        // 根据条件动态设置后缀
+        suffix: props.isMarkdown ? "" : typeof props.typing === "object" ? props.typing.suffix ?? "|" : "|"
+      };
+      if (props.typing === true) {
+        return {
+          ...defaultConfig
+        };
+      }
+      if (typeof props.typing === "object") {
+        return {
+          ...defaultConfig,
+          ...props.typing,
+          // 强制覆盖后缀设置
+          suffix: props.isMarkdown ? "" : props.typing.suffix ?? "|"
+        };
+      }
+      return defaultConfig;
+    });
+    const processedContent = computed(() => {
+      if (!props.content)
+        return "";
+      if (!props.typing) {
+        return props.content;
+      }
+      const displayed = contentCache.value.slice(0, typingIndex.value);
+      return displayed;
+    });
+    const typingProgress = computed(() => {
+      return contentCache.value ? Math.min(typingIndex.value / contentCache.value.length * 100, 100) : 0;
+    });
+    const renderedContent = computed(() => {
+      if (!props.isMarkdown) {
+        return processedContent.value;
+      }
+      return purify.sanitize((md == null ? void 0 : md.render(processedContent.value ?? "")) ?? "");
+    });
+    const instance = {
+      interrupt,
+      continue: continueTyping,
+      restart,
+      destroy,
+      renderedContent: computed(() => renderedContent.value),
+      isTyping: toRef(isTyping),
+      progress: computed(() => typingProgress.value)
+    };
+    watch(
+      () => props.content,
+      (newVal, oldVal) => {
+        if (!props.typing) {
+          typingIndex.value = (newVal == null ? void 0 : newVal.length) || 0;
+          isTyping.value = false;
+          contentCache.value = newVal || "";
+          return;
+        }
+        const shouldReset = !oldVal || !(newVal == null ? void 0 : newVal.startsWith(oldVal));
+        if (shouldReset) {
+          typingIndex.value = 0;
+          contentCache.value = newVal || "";
+        } else {
+          contentCache.value = newVal || "";
+        }
+        if (!isTyping.value) {
+          startTyping();
+        }
+      },
+      { immediate: true }
+    );
+    function startTyping() {
+      clearTimeout(timer);
+      if (!props.typing || !contentCache.value)
+        return;
+      isTyping.value = true;
+      emits("start", instance);
+      const typeNext = () => {
+        typingIndex.value += mergedConfig.value.step;
+        emits("writing", instance);
+        if (typingIndex.value >= contentCache.value.length) {
+          finishTyping();
+          return;
+        }
+        timer = setTimeout(typeNext, mergedConfig.value.interval);
+      };
+      timer = setTimeout(typeNext, mergedConfig.value.interval);
+    }
+    function finishTyping() {
+      var _a;
+      isTyping.value = false;
+      typingIndex.value = contentCache.value.length;
+      if (((_a = props.typing) == null ? void 0 : _a.isRequestEnd) ?? true) {
+        emits("finish", instance);
+      }
+    }
+    function interrupt() {
+      clearTimeout(timer);
+      isTyping.value = false;
+    }
+    function continueTyping() {
+      if (typingIndex.value < contentCache.value.length) {
+        startTyping();
+      }
+    }
+    function restart() {
+      typingIndex.value = 0;
+      startTyping();
+    }
+    function destroy() {
+      clearTimeout(timer);
+      timer = null;
+      typingIndex.value = 0;
+      isTyping.value = false;
+    }
+    onUnmounted(destroy);
+    __expose(instance);
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("div", {
+        ref_key: "typeWriterRef",
+        ref: typeWriterRef,
+        class: "typer-container"
+      }, [
+        createElementVNode("div", {
+          ref_key: "markdownContentRef",
+          ref: markdownContentRef,
+          class: normalizeClass(["typer-content", [
+            {
+              "markdown-content": _ctx.isMarkdown,
+              "typing-cursor": _ctx.typing && unref(mergedConfig).suffix && unref(isTyping),
+              "typing-cursor-foggy": props.isFog && _ctx.typing && unref(mergedConfig).suffix && unref(isTyping),
+              "typing-markdown-cursor-foggy": _ctx.isMarkdown && props.isFog && _ctx.typing && unref(isTyping)
+            },
+            _ctx.isMarkdown ? "markdown-body" : ""
+          ]]),
+          style: normalizeStyle({
+            "--cursor-char": `'${unref(mergedConfig).suffix}'`,
+            "--cursor-fog-bg-color": props.isFog ? typeof props.isFog === "object" ? props.isFog.bgColor ?? "var(--el-fill-color)" : "var(--el-fill-color)" : "",
+            "--cursor-fog-width": props.isFog ? typeof props.isFog === "object" ? props.isFog.width ?? "80px" : "80px" : ""
+          }),
+          innerHTML: unref(renderedContent)
+        }, null, 14, _hoisted_1)
+      ], 512);
+    };
+  }
+});
+const Typewriter = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-9311cb64"]]);
+export {
+  Typewriter as default
+};
+//# sourceMappingURL=index.js.map

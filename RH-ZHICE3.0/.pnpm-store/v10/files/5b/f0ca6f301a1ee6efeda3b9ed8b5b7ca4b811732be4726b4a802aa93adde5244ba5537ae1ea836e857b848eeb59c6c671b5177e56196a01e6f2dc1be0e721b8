@@ -1,0 +1,4 @@
+import type { StrikeOptions } from "@tiptap/extension-strike";
+import type { ExtensionOptions } from '../../types';
+declare const Strike: import('../../tiptap/vue-3').Mark<ExtensionOptions & StrikeOptions, any>;
+export default Strike;
